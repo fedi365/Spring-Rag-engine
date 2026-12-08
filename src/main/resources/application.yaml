@@ -3,11 +3,22 @@ spring:
     import: optional:file:.env[.properties]
   ai:
     openai:
+      # Clé et URL globales : utilisées par l'embedding
       api-key: ${OPENROUTER_API_KEY}
       base-url: https://openrouter.ai/api/v1
+
       embedding:
         model: nvidia/nemotron-3.5-embed-8b:free
         encoding-format: float
+
+      chat:
+        # Clé dédiée au modèle de chat. Si CHAT_API_KEY est absente du .env,
+        # Spring reprend OPENROUTER_API_KEY.
+        api-key: ${OPENROUTER_CHAT_API_KEY:${OPENROUTER_API_KEY}}
+        model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+        temperature: 0.2
+        # max-completion-tokens: 2048   # modèle "reasoning" : utiliser celui-ci, pas max-tokens
+
     vectorstore:
       chroma:
         client:
@@ -15,3 +26,4 @@ spring:
           port: 8000
         collection-name: cosine_collection
         initialize-schema: true
+        

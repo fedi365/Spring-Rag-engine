@@ -61,3 +61,7 @@ build/
 ### Système / OneDrive ###
 Thumbs.db
 Desktop.ini
+
+# ChromaDB persistent storage
+chroma_db/
+.vscode/settings.json
